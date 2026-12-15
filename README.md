@@ -1,66 +1,70 @@
-# SurVis - Visual Literature Browser
+# Pandemic Visualization Literature
 
-![Screenshot](/doc/survis.png)
+Interactive literature browser for visualization and visual analytics (VIS) research related to the COVID-19 pandemic. It accompanies a survey of how domain experts visualized pandemic data, and it lets readers filter the reviewed papers by the Survey I–III coding scheme.
 
-SurVis is a flexible online browser to present and analyze scientific literature. The system is made for authors of survey articles, theses, or books who want to share their references in a user-friendly way. All you need to start is a bib file and a list of keywords for your papers.
+**Browse the collection:** [pandemic-survey.disc.ourcloud.ou.edu](https://pandemic-survey.disc.ourcloud.ou.edu)
 
-Test SurVis with a reference literature database: http://dynamicgraphs.fbeck.com
+The browser is built with [SurVis](https://github.com/fabian-beck/survis). The bibliography, classifications, and site text in this repository are for the pandemic visualization survey maintained by [Aseel Basheer](https://github.com/AseelBasheer).
 
-## How To Use SurVis for Your Literature Collection
+## What this collection covers
 
-Dowload the [latest SurVis release](https://github.com/fabian-beck/survis/releases/latest) or fork this repository.
+Papers were gathered around pandemic visualization and related themes: healthcare, epidemiological modeling, and emergency response. The set draws on the IEEE VIS Workshop on Visualization for Pandemic and Emergency Responses 2023 (Vis4PandEmRes) and a close reading of the literature.
 
-To start SurVis, open 'src/index.html' in your browser.
+The survey connects three questions:
 
-The bibliography data is stored in 'bib/references.bib' in BibTeX format.
+- Which **data types** did authors visualize?
+- Which **visual representations** did they use?
+- Which **tasks** and **audiences** were those visualizations built for?
 
-Supplemental data is contained in 'src/data/':
-* 'tag_categories.js': list of special tag categories; they can be used as a prefix for the tags and appear, for instance, 'a:b' refers to tag 'b' in tag category 'a'
-* 'authorized_tags.js': tags that are defined through a description (highlighted in SurVis, description appears as a tooltip)
-* 'search_stopwords.js': a list of stopwords used to exclude terms from search queries
-* 'papers_pdf' (optional): PDF files of the papers, please use the BibTeX id as a file name
-* 'papers_img' (optional): PNG thumbnails for the papers, please use the BibTeX id as a file name
+That reading is used to assess how ready current VIS practice is for a future pandemic, where it is thin, and what the community should improve.
 
-Please do not edit the files in 'src/data/generated/' because they are created automatically. 
+The BibTeX collection is in [`bib/references.bib`](bib/references.bib) (about 390 entries). Open the in-browser **About** page for the abstract, the full coding scheme, and example figures (classification treemap, visual co-occurrence, data–chart heatmap, and related charts).
 
-After completing your changes, just run 'update_data.py' with Python 3. Reload SurVis in the browser to see the changed bibliography. The script will continue to check for updates on the bib file until you stop it.
+## How to explore the browser
 
-If the edit mode is activated, BibTeX entries can be modified in the browser, but are not stored in the 'bib' directory. To make those changes persistent, use 'download BibTex' in SurVis and copy the BibTeX data to your bib file in the 'bib' directory. You can also use the features to save and load the data from local storage of the browser; be careful, however, these features are still experimental.
+- Filter with the keyword, author, journal, and conference/workshop clouds.
+- Keyword tags are colored by coding category. Active filter chips use a separate set of colors.
+- Combine selectors to narrow the list. Sparklines show how strongly other tags agree with the current filters.
+- Use the timeline to see how the filtered set is spread across years.
+- Open an entry for metadata, the abstract when one is available, a DOI or URL, and a PDF when one is included.
 
-Further properties of SurVis, such as the title of the page, can be modified in the file 'src/properties.js'. For the publication of your literature collection, you should usually deactivate the edit mode in the properties ('editable = false;').
+| Tag prefix | What it codes |
+| --- | --- |
+| *(none)* | Search themes such as `pandemic`, `healthcare`, `visualization` |
+| `data:` | Input data type (tabular, time series, geospatial, network, text, imagery, and others) |
+| `size:` | Data scale |
+| `visual:` | Chart or view type (map, dashboard, line, bar, heatmap, network, and others) |
+| `user:` | Intended audience |
+| `interaction:` | Interaction level, from static to advanced or immersive |
+| `tool:` | Toolkit, web app, desktop software, mobile, or immersive app |
+| `level:` | Visualization level (disseminative, observational, analytical, model-developmental) |
+| `task:` | High-level task (visualize, analyze, model, understand) |
+| `advanced_algorithms:` | Whether advanced algorithms support analysis |
+| `engagement:` | Whether the work is aimed at public dissemination |
 
-Enjoy SurVis and send feedback if you like.
+## Run it locally
 
-## Learn more
+Open [`src/index.html`](src/index.html) in a browser. The page title and footer text live in [`src/properties.js`](src/properties.js). The About page is [`src/about.html`](src/about.html).
 
-We've published a paper about SurVis at VAST 2015 - please reference it if you use or want to refer to SurVis in one of your publications. 
+After you edit [`bib/references.bib`](bib/references.bib), regenerate the files the browser reads:
 
-Beck, Fabian; Koch, Sebastian; Weiskopf, Daniel: Visual Analysis and Dissemination of Scientific Literature Collections with SurVis. In: IEEE Transactions on Visualization and Computer Graphics (2016).
+```bash
+python update_data.py
+```
 
-* DOI: http://dx.doi.org/10.1109/TVCG.2015.2467757
-* Preview video: https://vimeo.com/136206061 
+The script watches the BibTeX file and rewrites `src/data/generated/`. Do not edit that generated folder by hand. Reload the browser to see the update. Stop the script when you are done.
 
-## List of Literature Collections Using SurVis
+Optional local assets, named with the BibTeX id:
 
-* Dynamic Graph Visualization - http://dynamicgraphs.fbeck.com
-* Visualizing Group Structures in Graphs - http://groups-in-graphs.corinna-vehlow.com/
-* Performance Visualization - http://idav.ucdavis.edu/~ki/STAR/
-* Visualization for Software Reuse - http://www.cos.ufrj.br/~schots/survis_reuse/
-* Sparklines - http://sparklines-literature.fbeck.com/
-* Survey of Surveys - http://sos.swansea.ac.uk/
-* Visual Approaches for Analyzing Scientific Literature and Patents - http://ieg.ifs.tuwien.ac.at/~federico/LiPatVis/
-* Visualizing High-Dimensional Data - http://www.sci.utah.edu/~shusenl/highDimSurvey/website/
-* Visualization of Cultural Heritage Collection Data - https://danubevislab.github.io/collectionvis/
-* Survey of Visual Summaries - http://graphics.cs.wisc.edu/Vis/vis_summaries/
-* Optimization of Parallel Computing Systems - http://www.smemeti.com/slr/
-* Deep Learning Visualizations - https://snie2012.github.io/deep-learning-vis-collection/
-* Visualization in Astrophysics - https://tdavislab.github.io/astrovis-survis/
-* Categorical Visualisation Techniques - https://cat-vis.github.io/src/
+- `src/data/papers_pdf/` — PDF of the paper
+- `src/data/papers_img/` — PNG thumbnail
 
-Please contact me (fabian.beck@uni-bamberg.de) if you know other collections using SurVis.
+An Electron desktop wrapper is documented in [`electron/readme.md`](electron/readme.md).
 
-## Contact
+## Built with SurVis
 
-Fabian Beck
+SurVis is a literature browser for survey articles, theses, and books. If you refer to the browser software, cite:
 
-http://research.fbeck.com
+Beck, Fabian; Koch, Sebastian; Weiskopf, Daniel. Visual Analysis and Dissemination of Scientific Literature Collections with SurVis. *IEEE Transactions on Visualization and Computer Graphics*, 2016. [doi:10.1109/TVCG.2015.2467757](https://doi.org/10.1109/TVCG.2015.2467757)
+
+The SurVis software in this repository is under the MIT license (Copyright 2015 Fabian Beck). See [LICENSE](LICENSE).
